@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dino Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="game-header">
+      <div class="title-wrap">
+        <h1 class="game-title">
+          <span class="x-glyph">Dino</span>
+          <span class="vs-text">&bull;</span>
+          <span class="o-glyph">Runner</span>
+        </h1>
+        <span class="badge">Arcade</span>
+      </div>
+      <button id="soundToggleBtn" class="icon-btn" title="Включить/выключить звук" aria-label="Включить/выключить звук">
+        <span id="soundIcon">🔊</span>
+      </button>
+    </header>
+
+    <section class="scoreboard card">
+      <div class="score-item">
+        <span class="score-label">Счёт</span>
+        <span class="score-val" id="currentScore">00000</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">Рекорд</span>
+        <span class="score-val hi-val" id="highScore">00000</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">Скорость</span>
+        <span class="score-val speed-val" id="speedVal">1.0x</span>
+      </div>
+    </section>
+
+    <main class="canvas-card card">
+      <canvas id="gameCanvas" width="800" height="260"></canvas>
+      <div class="overlay" id="startOverlay">
+        <p class="overlay-title">Нажми <span>Пробел</span> или кликни, чтобы начать</p>
+      </div>
+      <div class="overlay hidden" id="gameOverOverlay">
+        <p class="overlay-title">GAME OVER</p>
+        <button id="restartBtn" class="restart-btn">Играть снова (R)</button>
+      </div>
+    </main>
+
+    <footer class="controls-hint card">
+      <span><kbd>Пробел</kbd> / <kbd>↑</kbd> — прыжок</span>
+      <span><kbd>↓</kbd> — пригнуться</span>
+      <span><kbd>R</kbd> — рестарт</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
